@@ -1,0 +1,33 @@
+{
+  "prometheus_url": "http://127.0.0.1:9090",
+  "prometheus_timeout_seconds": 1.5,
+  "prometheus_discover_docker": true,
+  "refresh_seconds": 1,
+  "history_samples": 60,
+  "auto_cycle_seconds": 12,
+  "title": "LINUX BOX",
+  "timezone": "",
+  "lan_iface": "",
+  "tailscale_iface": "",
+  "status_service": "",
+  "metrics": [
+    {
+      "label": "TARGETS UP",
+      "query": "sum(up)",
+      "unit": "",
+      "decimals": 0
+    },
+    {
+      "label": "REQUESTS / S",
+      "query": "sum(rate(http_requests_total[5m]))",
+      "unit": "",
+      "decimals": 2
+    },
+    {
+      "label": "LOAD",
+      "query": "node_load1",
+      "unit": "",
+      "decimals": 2
+    }
+  ]
+}

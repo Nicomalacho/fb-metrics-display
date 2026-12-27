@@ -1,0 +1,17 @@
+[Unit]
+Description=Framebuffer metrics display
+After=multi-user.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+Environment=TERM=linux
+Environment=DISPLAY_CONFIG=/etc/fb-metrics-display.json
+ExecStartPre=-/bin/sh -c 'echo 0 > /sys/class/graphics/fb0/blank; echo 0 > /sys/class/graphics/fbcon/cursor_blink'
+ExecStartPre=-/bin/sh -c 'TERM=linux setterm -blank 0 -cursor off > /dev/tty1 2>/dev/null || true'
+ExecStart=/usr/bin/python3 /opt/fb-metrics-display/display.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
